@@ -1,0 +1,46 @@
+[Unit]
+Description=strfry-nip05-namecoin sidecar
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=strfry-nip05
+Group=strfry-nip05
+WorkingDirectory=/opt/strfry-nip05-namecoin
+ExecStart=/usr/bin/node /opt/strfry-nip05-namecoin/bin/strfry-nip05-namecoin.js
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=15
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=true
+RestrictNamespaces=true
+RestrictRealtime=true
+SystemCallArchitectures=native
+ReadWritePaths=
+
+# Config
+Environment=PORT=8787
+Environment=BIND_ADDR=127.0.0.1
+Environment=NAMECOIN_ELECTRUMX_HOST=127.0.0.1
+Environment=NAMECOIN_ELECTRUMX_PORT=50002
+Environment=NAMECOIN_ELECTRUMX_TLS=true
+# Pin your ElectrumX cert to avoid silent trust-on-first-use:
+# Environment=NAMECOIN_ELECTRUMX_CERT_PIN=<sha256 hex>
+# For single-tenant deploys where the server is behind a reverse proxy:
+# Environment=FORCED_DOMAIN=example.bit
+Environment=LOG_LEVEL=info
+
+[Install]
+WantedBy=multi-user.target

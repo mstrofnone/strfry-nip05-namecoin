@@ -1,0 +1,13 @@
+example.com {
+	# Caddy handles TLS automatically via Let's Encrypt.
+
+	# NIP-05 mapping: proxied to the sidecar, which queries ElectrumX.
+	handle /.well-known/nostr.json {
+		reverse_proxy 127.0.0.1:8787
+	}
+
+	# Everything else — point at your relay / static site.
+	handle {
+		reverse_proxy 127.0.0.1:7777
+	}
+}

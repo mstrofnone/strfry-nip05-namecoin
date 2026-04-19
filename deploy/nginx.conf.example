@@ -1,0 +1,39 @@
+# Front an ordinary HTTPS domain with a .bit-backed NIP-05 record.
+# Visitors hitting https://example.com/.well-known/nostr.json?name=alice
+# get the mapping that lives on-chain in `d/example`.
+
+server {
+    listen 443 ssl http2;
+    server_name example.com;
+
+    ssl_certificate     /etc/letsencrypt/live/example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem;
+
+    # NIP-05 requires CORS; the sidecar already sets the headers, but add a
+    # fallback here so proxy tweaks don't strip them silently.
+    add_header Access-Control-Allow-Origin "*" always;
+    add_header Access-Control-Allow-Methods "GET, OPTIONS" always;
+
+    location = /.well-known/nostr.json {
+        proxy_pass http://127.0.0.1:8787/.well-known/nostr.json;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_http_version 1.1;
+    }
+
+    # Healthcheck (optional — restrict to localhost in production).
+    location = /healthz {
+        proxy_pass http://127.0.0.1:8787/healthz;
+        allow 127.0.0.1;
+        deny all;
+    }
+
+    # Everything else — your strfry relay, a static site, whatever.
+    location / {
+        proxy_pass http://127.0.0.1:7777;  # e.g. strfry
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+    }
+}

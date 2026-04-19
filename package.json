@@ -1,0 +1,36 @@
+{
+  "name": "strfry-nip05-namecoin",
+  "version": "0.1.0",
+  "description": "NIP-05 sidecar serving .bit identities via ElectrumX",
+  "main": "src/server.js",
+  "bin": {
+    "strfry-nip05-namecoin": "bin/strfry-nip05-namecoin.js"
+  },
+  "scripts": {
+    "start": "node bin/strfry-nip05-namecoin.js",
+    "test": "node --test test/cache.test.js test/resolver.test.js test/electrumx.test.js test/server.test.js",
+    "test:live": "LIVE_ELECTRUMX=1 node --test test/live.js"
+  },
+  "keywords": [
+    "nostr",
+    "nip-05",
+    "namecoin",
+    "electrumx",
+    "sidecar",
+    "strfry",
+    "bit"
+  ],
+  "author": "mstrofnone",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mstrofnone/strfry-nip05-namecoin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mstrofnone/strfry-nip05-namecoin/issues"
+  },
+  "homepage": "https://github.com/mstrofnone/strfry-nip05-namecoin#readme"
+}
